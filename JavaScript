@@ -24,58 +24,55 @@ var cards = [
 ];
 
 var cardsInPlay = [];
+var score = 0;
+var pending;
+var board = document.getElementById('game-board');
+var scoreText = document.getElementById('score');
+var statusText = document.getElementById('status-message');
 
- function checkForMatch() {
-  //if (cardsInPlay.length == 2) {
-    if (cardsInPlay[0] === cardsInPlay[1]) {
-          alert("You found a match!");
-          //setTimeout('location', 5000);
-        //location.reload()
-
-      } else {
-          alert("Sorry, Incorrect! Try Again!");
-        };
-
-  };
-
+function checkForMatch() {
+  var first = cardsInPlay[0];
+  var second = cardsInPlay[1];
+  if (cards[first.dataset.id].rank === cards[second.dataset.id].rank) {
+    score++;
+    statusText.textContent = 'You found a match!';
+  } else {
+    first.src = second.src = 'images/back.png';
+    statusText.textContent = 'Try again!';
+  }
+  scoreText.textContent = 'Score: ' + score;
+  cardsInPlay = [];
+}
 
 function flipCard() {
-    var cardId = this.getAttribute('data-id');
- //console.log("User flipped" + cards[cardId].rank);
-  cardsInPlay.push(cards[cardId].rank);
- this.setAttribute('src', cards[cardId].cardImage);
-//console.log(cards[cardId].suit);
- if (cardsInPlay.length === 2){
-    checkForMatch();
-    //cardsInPlay = [];
+  var faceDown = this.getAttribute('src') === 'images/back.png';
+  if (!faceDown || cardsInPlay.length === 2) return;
+  this.src = cards[this.dataset.id].cardImage;
+  cardsInPlay.push(this);
+  if (cardsInPlay.length === 2) pending = setTimeout(checkForMatch, 800);
+}
 
- };
-};
-
-console.log(cardsInPlay);
-
-
- function createBoard() {
-  const cardTable = document.getElementById('game-board');
-  for (var i = 0; i < cards.length; i++) {
-  var cardElement = document.createElement('img');
-    cardElement.setAttribute('src', 'images/back.png');
-    cardElement.setAttribute('data-id', i);
-    cardElement.addEventListener('click', flipCard);
-    cardTable.appendChild(cardElement);
-
+function createBoard() {
+  clearTimeout(pending);
+  board.innerHTML = '';
+  cardsInPlay = [];
+  score = 0;
+  scoreText.textContent = 'Score: 0';
+  statusText.textContent = 'Ready!';
+  var order = cards.map(function (card, i) { return i; });
+  for (var i = order.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = order[i]; order[i] = order[j]; order[j] = temp;
   }
-};
+  order.forEach(function (id) {
+    var img = document.createElement('img');
+    img.src = 'images/back.png';
+    img.alt = 'Playing card';
+    img.dataset.id = id;
+    img.addEventListener('click', flipCard);
+    board.appendChild(img);
+  });
+}
 
+document.getElementById('reset').addEventListener('click', createBoard);
 createBoard();
-
-
-
-
-
-
-
-
-
-
-
