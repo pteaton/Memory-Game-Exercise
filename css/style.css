@@ -104,8 +104,8 @@ h2 {
 
 /* ---------- Game board ---------- */
 #game-board {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 150px));
   justify-content: center;
   gap: 16px;
   margin: 28px 0;
@@ -115,7 +115,7 @@ h2 {
 }
 
 #game-board img {
-  width: min(160px, calc(50% - 8px));
+  width: 100%;
   height: auto;
   border-radius: 6px;
   background-color: white;
