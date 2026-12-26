@@ -21,6 +21,16 @@ var cards = [
     suit: "diamonds",
     cardImage: "images/king-of-diamonds.png",
    },
+   {
+      rank: "jack",
+      suit: "hearts",
+      cardImage: "images/jack-of-hearts.png",
+   },
+   {
+      rank: "jack",
+      suit: "diamonds",
+      cardImage: "images/jack-of-diamonds.png",
+   },
 ];
 
 var cardsInPlay = [];
